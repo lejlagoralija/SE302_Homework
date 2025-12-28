@@ -20,9 +20,9 @@ export class LoginPage {
     await expect(pass).toHaveAttribute('type', 'password');
   }
 
-  async submitWrongCredentials() {
-    await this.page.locator('input[type="email"]').first().fill('wrong@user.com');
-    await this.page.locator('input[type="password"]').first().fill('wrongpass');
+  async submitWrongCredentials(email: string, password: string) {
+    await this.page.locator('input[type="email"]').first().fill(email);
+    await this.page.locator('input[type="password"]').first().fill(password);
     await this.page.getByRole('button', { name: 'Login', exact: true }).click();
   }
 }

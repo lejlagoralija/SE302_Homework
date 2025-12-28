@@ -51,18 +51,19 @@ test.describe('SE302 HW02 - Sweet Shop', () => {
   });
 
   //TC10
-  test('TC10 Login fails with invalid credentials', async ({ page }) => {
+  test('TC10 Login fails with invalid credentials (expected failure)', async ({ page }) => {
     const home = new HomePage(page);
     const login = new LoginPage(page);
 
     await home.open();
     await home.clickTopLogin();
-    await login.submitWrongCredentials();
 
-    await expect(page).not.toHaveURL(/\/sweets$/);
-    await expect(page).not.toHaveURL(/\/(basket|cart)$/);
+    const randomEmail = `invalid_${Date.now()}@user.com`;
+    const randomPass = `wrong_${Date.now()}`;
 
-    await expect(page.locator('body')).toBeVisible();
+    await login.submitWrongCredentials(randomEmail, randomPass);
+
+    await expect(page).toHaveURL('https://sweetshop.netlify.app/login');
   });
 
 });
